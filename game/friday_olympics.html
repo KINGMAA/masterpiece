@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Friday Olympics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Changa:wght@500;700&display=swap" rel="stylesheet">
+ <style>
+  :root{
+    --paper:#f4f4f6f4;   /* match index */
+    --card:#fff;
+    --ink:#0f172a;
+
+    /* Olympic colors */
+    --o-blue:#0085C7;
+    --o-yellow:#F4C300;
+    --o-green:#009F3D;
+    --o-red:#DF0024;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+
+  body{
+    margin:0;
+    font:500 16px/1.5 "Changa", system-ui, Segoe UI, Arial;
+    color:var(--ink);
+
+    background-color: var(--paper);
+
+    /* ✅ SAME seamless Olympic rings background as index (NO seams) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'%3E%3Cg fill='none' stroke-width='6'%3E%3Ccircle cx='45' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='-135' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='-85' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='-35' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='-110' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='-60' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='225' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='275' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='325' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='250' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='300' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='45' cy='-90' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='-90' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='-90' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='-58' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='-58' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='45' cy='190' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='190' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='190' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='222' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='222' r='26' stroke='%23009F3D'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 140px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+  }
+
+  .wrap{width:100%; max-width:980px}
+
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:0 10px 30px #0000009c, 0 0 0 6px #000000 inset; /* match index */
+    padding:26px 26px 30px;
+    max-width:420px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  h1{
+    margin:0 0 24px;
+    text-align:center;
+    font-size:clamp(24px,4vw,36px)
+  }
+
+  .stack{display:flex; flex-direction:column; gap:14px}
+
+  label{font-size:14px; opacity:.9; display:block; margin-bottom:4px; text-align:center;}
+
+  select{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    background:#f9fafb;
+    color:#0f172a;
+    font-size:16px;
+    margin-bottom:8px;
+  }
+
+  .actions{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+
+  /* ✅ Match index button style */
+  button{
+    width:75%;
+    max-width:440px;
+    margin:0 auto;
+    padding:16px;
+    border:0;
+    border-radius:16px;
+    color:#fff;
+    font-size:clamp(16px,2.8vw,20px);
+    font-weight:900;
+    cursor:pointer;
+    transition:transform .15s ease, opacity .15s ease;
+    display:block;
+    background: var(--o-red);
+    box-shadow:0 8px 0 #000000, 0 18px 30px #00000026;
+  }
+
+  button:hover{transform:translateY(-2px)}
+  button:active{transform:translateY(0); opacity:.95}
+
+  .back{margin-top:12px; text-align:center; font-size:14px; opacity:.9}
+  .back a{color:#010101; text-decoration:underline}
+
+  @media (max-width:360px){
+    .wrap{max-width:94vw}
+    .card{padding:14px 4vw;}
+    button{border-radius:10px; padding:12px}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Friday Olympics</h1>
+      <div class="stack">
+        <div>
+          <label for="gameSel">Games</label>
+          <select id="gameSel">
+            <option value="1">Game 1</option>
+            <option value="2">Game 2</option>
+            <option value="3">Game 3</option>
+            <option value="4">Game 4</option>
+            <option value="5">Game 5</option>
+            <option value="6">Game 6</option>
+            <option value="7">Game 7</option>
+            <option value="8">Game 8</option>
+            <option value="9">Game 9</option>
+            <option value="10">Game 10</option>
+          </select>
+        </div>
+        <div>
+          <label for="teamSel">Teams</label>
+          <select id="teamSel">
+            <option>Team 1</option><option>Team 2</option><option>Team 3</option>
+            <option>Team 4</option><option>Team 5</option><option>Team 6</option>
+            <option>Team 7</option><option>Team 8</option>
+          </select>
+        </div>
+        <div>
+          <label for="scoreSel">Score</label>
+          <select id="scoreSel">
+            <option>50</option>
+            <option>100</option>
+            <option>150</option>
+            <option>200</option>
+            <option>250</option>
+            <option>300</option>
+            <option>350</option>
+            <option>400</option>
+            <option>450</option>
+            <option>500</option>
+            <option>550</option>
+            <option>600</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button id="saveBtn">Save</button>
+        </div>
+        <div>
+          <label> Total Score</label>
+          <div id="totalDisplay" style="font-size:18px;font-weight:700;margin-top:6px;">0</div>
+        </div>
+      </div>
+      <p class="back"><a href="friday.html">← Back to Friday</a></p>
+    </section>
+    
+  </main>
+
+<script type="module">
+  import { db } from "./firebase-init.js";
+
+  import {
+    doc,
+    getDoc,
+    runTransaction,
+    serverTimestamp,
+    increment,
+    setDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  // ✅ Page identity
+  const day = "Friday";
+  const category = "Olympics"; // this page
+
+  // UI
+  const gameSel  = document.getElementById("gameSel");
+  const teamSel  = document.getElementById("teamSel");
+  const scoreSel = document.getElementById("scoreSel");
+  const saveBtn  = document.getElementById("saveBtn");
+  const totalDisplay = document.getElementById("totalDisplay");
+
+  // Helper: stable doc id
+  function totalId(day, game, team) {
+    return `${day}__${game}__${team}`.replace(/\s+/g, "_");
+  }
+
+  function currentGameLabel() {
+    // ✅ Important: Olympics naming
+    // Example: "Olympics-Game5"
+    return `${category}-Game${gameSel.value}`;
+  }
+
+  async function fetchTotal() {
+    const team = teamSel.value;
+    const game = currentGameLabel();
+    const id = totalId(day, game, team);
+
+    totalDisplay.textContent = "…";
+    const ref = doc(db, "totals", id);
+    const snap = await getDoc(ref);
+
+    const total = snap.exists() ? (snap.data().total ?? 0) : 0;
+    totalDisplay.textContent = String(total);
+  }
+
+  async function saveScore() {
+    const team = teamSel.value;
+    const game = currentGameLabel();
+    const score = Number(scoreSel.value) || 0;
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    const id = totalId(day, game, team);
+    const totalRef = doc(db, "totals", id);
+
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(totalRef);
+
+        if (!snap.exists()) {
+          tx.set(totalRef, {
+            day,
+            game,       // Olympics-GameX
+            team,
+            total: score,
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          tx.update(totalRef, {
+            total: increment(score),
+            updatedAt: serverTimestamp()
+          });
+        }
+      });
+
+      // Optional log (history)
+      await setDoc(doc(db, "scores", crypto.randomUUID()), {
+        day,
+        game,
+        team,
+        score,
+        createdAt: serverTimestamp()
+      });
+
+      alert("Saved ✅");
+      await fetchTotal();
+    } catch (err) {
+      console.error(err);
+      alert("Failed to save ❌");
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save";
+    }
+  }
+
+  // Events
+  teamSel.addEventListener("change", fetchTotal);
+  gameSel.addEventListener("change", fetchTotal);
+  saveBtn.addEventListener("click", saveScore);
+
+  // Init
+  window.addEventListener("DOMContentLoaded", fetchTotal);
+</script>
+
+
+</body>
+</html>

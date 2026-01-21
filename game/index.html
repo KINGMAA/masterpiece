@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masterpiece</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Changa:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper:#f4f4f6f4;
+      --card:#fff;
+      --ink:#0f172a;
+      
+
+      /* Olympic colors */
+      --o-blue:#f8f9fa;
+      --o-yellow:#F4C300;
+      --o-green:#009F3D;
+      --o-red:#DF0024;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+body{
+  margin:0;
+  font:500 16px/1.5 "Changa", system-ui, Segoe UI, Arial;
+  color:var(--ink);
+
+  background-color: var(--paper);
+
+  /* ✅ Seamless Olympic rings pattern (NO box seams) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'%3E%3Cdefs/%3E%3Cg fill='none' stroke-width='6'%3E%3C!-- Base 5 rings --%3E%3Ccircle cx='45' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='82' r='26' stroke='%23009F3D'/%3E%3C!-- Wrap copies (left/right) --%3E%3Ccircle cx='-135' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='-85' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='-35' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='-110' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='-60' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='225' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='275' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='325' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='250' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='300' cy='82' r='26' stroke='%23009F3D'/%3E%3C!-- Wrap copies (top/bottom) --%3E%3Ccircle cx='45' cy='-90' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='-90' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='-90' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='-58' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='-58' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='45' cy='190' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='190' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='190' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='222' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='222' r='26' stroke='%23009F3D'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-repeat: repeat;
+  background-size: 180px 140px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+}
+
+
+    .wrap{width:100%; max-width:980px}
+
+    .card{
+      background:var(--card);
+      border-radius:22px;
+      box-shadow:0 10px 30px #0000009c, 0 0 0 6px #000000 inset;
+      padding:26px 26px 30px;
+      max-width:520px;
+      margin:0 auto;
+    }
+
+    /* ---------- HEADER ---------- */
+    .header{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 0 10px;
+      padding:10px 0 0;
+      min-height:150px;
+    }
+
+    .olympic-img{
+      position:absolute;
+      filter: drop-shadow(0 10px 14px #00000043);
+      opacity:0;
+      animation: popIn .55s cubic-bezier(.2,.9,.2,1) forwards;
+      z-index:2;
+    }
+
+    @keyframes popIn{
+      from{ opacity:0; transform:scale(.7) translateY(10px); }
+      to{ opacity:1; transform:scale(1) translateY(0); }
+    }
+
+    .img-left{
+      left:-55px;
+      top:20%;
+      width:min(180px, 38vw);
+      transform:translateY(-50%);
+    }
+
+    .img-right{
+      right:-55px;
+      top:20%;
+      width:min(180px, 38vw);
+      transform:translateY(-50%);
+    }
+
+    .titlebox{
+      position:relative;
+      z-index:3;
+      transform: translateY(18px);
+    }
+
+    .titlebox h1{
+      margin:0;
+      font-family:"Bangers", system-ui;
+      font-size:clamp(34px, 6vw, 64px);
+      letter-spacing:.8px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .stack{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-top:8px;
+    }
+
+    .btn{
+      width:75%;
+      margin:0 auto;
+      padding:16px;
+      border-radius:16px;
+      color:#fff;
+      font-weight:900;
+      font-size:clamp(16px,2.6vw,22px);
+      border:0;
+      text-decoration:none;
+      text-align:center;
+      background:var(--o-red);
+      box-shadow:0 8px 0 #000000, 0 18px 30px #00000026;
+      transition:.15s;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    @media (max-width:420px){
+      .img-left,.img-right{ width:min(160px, 40vw); }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="card">
+
+      <div class="header">
+        <img class="olympic-img img-left"  src="1.png" alt="">
+        <img class="olympic-img img-right" src="2.png" alt="">
+        <div class="titlebox">
+          <h1>MASTERPIECE</h1>
+        </div>
+      </div>
+
+      <div class="stack">
+        <a class="btn" href="thursday.html">الخميس (Thursday)</a>
+        <a class="btn" href="friday.html">الجمعة (Friday)</a>
+        <a class="btn" href="saturday.html">السبت (Saturday)</a>
+        <a class="btn" href="view.html">عرض النتائج (View Scores)</a>
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>

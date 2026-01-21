@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View — Masterpiece</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Changa:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f4f6f4;   /* match index */
+    --card:#fff;
+    --ink:#0f172a;
+
+    /* Olympic colors */
+    --o-blue:#0085C7;
+    --o-yellow:#F4C300;
+    --o-green:#009F3D;
+    --o-red:#DF0024;
+
+    --border:#e5e7eb;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+
+  body{
+    margin:0;
+    font:500 16px/1.5 "Changa", system-ui, Segoe UI, Arial;
+    color:var(--ink);
+
+    background-color: var(--paper);
+
+    /* ✅ SAME seamless Olympic rings background as index (NO seams) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'%3E%3Cg fill='none' stroke-width='6'%3E%3Ccircle cx='45' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='-135' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='-85' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='-35' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='-110' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='-60' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='225' cy='50' r='26' stroke='%230085C7'/%3E%3Ccircle cx='275' cy='50' r='26' stroke='%23111111'/%3E%3Ccircle cx='325' cy='50' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='250' cy='82' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='300' cy='82' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='45' cy='-90' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='-90' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='-90' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='-58' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='-58' r='26' stroke='%23009F3D'/%3E%3Ccircle cx='45' cy='190' r='26' stroke='%230085C7'/%3E%3Ccircle cx='95' cy='190' r='26' stroke='%23111111'/%3E%3Ccircle cx='145' cy='190' r='26' stroke='%23DF0024'/%3E%3Ccircle cx='70' cy='222' r='26' stroke='%23F4C300'/%3E%3Ccircle cx='120' cy='222' r='26' stroke='%23009F3D'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 140px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+  }
+
+  .wrap{width:100%; max-width:720px}
+
+  h1{
+    margin:0 0 18px;
+    text-align:center;
+    font-size:clamp(24px,4vw,36px);
+    font-family:"Bangers","Changa",system-ui,Arial;
+    letter-spacing:.6px;
+    color:var(--ink);
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    padding:26px 26px 30px;
+    font-family:"Changa", system-ui, Arial;
+    box-shadow:0 10px 30px #0000009c, 0 0 0 6px #000000 inset; /* match index */
+    max-width:900px;
+    margin:0 auto;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  label{font-size:14px; opacity:.9; display:block; margin-bottom:6px}
+
+  select{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:#f9fafb;
+    color:#0f172a;
+    font-size:16px;
+    margin-bottom:8px;
+    font-family:"Changa", system-ui, Arial;
+  }
+
+  .tableWrap{
+    margin-top:16px;
+    max-height:420px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+
+  h2{
+    margin:18px 0 8px;
+    font-size:20px;
+    border-bottom:1px solid #e5e7eb;
+    padding-bottom:6px;
+    color:var(--ink);
+    text-align:center;
+  }
+
+  h3{
+    margin:12px 0 6px;
+    font-size:16px;
+    opacity:.9;
+    color:var(--ink);
+    text-align:center;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:8px;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+  }
+
+  th,td{
+    padding:10px;
+    border-bottom:1px dotted #e5e7eb;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  th{
+    font-size:14px;
+    opacity:.9;
+  }
+
+  tr:last-child td{border-bottom:none;}
+
+  .back{
+    margin-top:12px;
+    text-align:center;
+    font-size:14px;
+    opacity:.9
+  }
+  .back a{color:#1e293b; text-decoration:underline}
+</style>
+
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Choose Your Team</h1>
+      <label for="teamSel">Teams</label>
+      <select id="teamSel">
+        <option value="">-- Select Team --</option>
+        <option>Team 1</option><option>Team 2</option><option>Team 3</option>
+        <option>Team 4</option><option>Team 5</option><option>Team 6</option>
+        <option>Team 7</option><option>Team 8</option>
+      </select>
+
+      <div id="tableWrap" class="tableWrap" style="display:none">
+         <!-- Thursday section -->
+        <h2>Thursday</h2>
+        <h3>Tiktok</h3>
+        <table id="thursdayTikTokTbl"><thead><tr><th>Name</th><th>Score</th></tr></thead><tbody></tbody></table>
+
+       <!-- Friday section -->
+<h2>Friday</h2>
+
+<h3>Stations (Station 1–3)</h3>
+<table id="fridayStationTbl">
+  <thead>
+    <tr>
+      <th>Station</th>
+      <th>Game</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h3>Olympics</h3>
+<table id="fridayOlympicsTbl">
+  <thead>
+    <tr>
+      <th>Game</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h3>Haflet El Summer</h3>
+<table id="fridayHafletTbl">
+  <thead>
+    <tr>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h3>Mahfozat</h3>
+<table id="fridayMahfozatTbl">
+  <thead>
+    <tr>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+
+        <!-- Saturday section -->
+        <h2>Saturday</h2>
+        <h3>Kenz</h3>
+        <table id="satKenzTbl"><thead><tr><th>Name</th><th>Score</th></tr></thead><tbody></tbody></table>
+        <h3>Mahfoozat</h3>
+        <table id="satMahfoozatTbl"><thead><tr><th>Name</th><th>Score</th></tr></thead><tbody></tbody></table>
+       
+      </div>
+        <p class="back"><a href="index.html">← Back</a></p>
+    </section>
+  </main>
+
+<script type="module">
+  import { db } from "./firebase-init.js";
+  import {
+    collection,
+    getDocs,
+    query,
+    where
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  const teamSel = document.getElementById("teamSel");
+  const tableWrap = document.getElementById("tableWrap");
+
+  // TBODY references
+  const thursdayTikTokBody = document.querySelector("#thursdayTikTokTbl tbody");
+
+  const fridayStationBody  = document.querySelector("#fridayStationTbl tbody");
+  const fridayOlympicsBody = document.querySelector("#fridayOlympicsTbl tbody");
+  const fridayHafletBody   = document.querySelector("#fridayHafletTbl tbody");
+  const fridayMahfozatBody = document.querySelector("#fridayMahfozatTbl tbody");
+
+  const satKenzBody        = document.querySelector("#satKenzTbl tbody");
+  const satMahfoozatBody   = document.querySelector("#satMahfoozatTbl tbody");
+
+  // Change this ONLY if your collection name is different
+  const SCORES_COLLECTION = "scores";
+
+  function clearAll() {
+    [
+      thursdayTikTokBody,
+      fridayStationBody,
+      fridayOlympicsBody,
+      fridayHafletBody,
+      fridayMahfozatBody,
+      satKenzBody,
+      satMahfoozatBody
+    ].forEach(t => t.innerHTML = "");
+
+    // remove old total if exists
+    const oldTotal = document.getElementById("totalScoreEl");
+    if (oldTotal) oldTotal.remove();
+  }
+
+  // Parse document id like: Friday__Station-2-Game3__Team_1
+  function parseDocId(docId) {
+    // expected: Day__GameLabel__TeamLabel
+    const parts = String(docId || "").split("__");
+    const day = parts[0] || "";
+    const game = parts[1] || "";
+    const team = parts[2] || "";
+
+    // station number if exists (Station-2-Game3)
+    let station = "";
+    const m = game.match(/Station-(\d+)-Game(\d+)/i);
+    if (m) station = `Station ${m[1]}`;
+
+    // game number if exists (Game3)
+    let gameNum = "";
+    const g = game.match(/Game(\d+)/i);
+    if (g) gameNum = `Game ${g[1]}`;
+
+    return { day, game, team, station, gameNum };
+  }
+
+  // Normalize "Team 1" vs "Team_1"
+  function normalizeTeam(s) {
+    return String(s || "").trim().replace(/\s+/g, "_");
+  }
+
+  function safeNum(x) {
+    const n = Number(x);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  async function loadTeam(teamLabelFromSelect) {
+    clearAll();
+
+    const teamNorm = normalizeTeam(teamLabelFromSelect); // Team_1
+
+    // show section
+    tableWrap.style.display = "block";
+
+    // We try query by field (team) IF you store it as a field.
+    // If you don't store it as a field, we fallback to filtering by doc.id.
+    const colRef = collection(db, SCORES_COLLECTION);
+
+    let docs = [];
+
+    // Try: team field exists
+    try {
+      const q1 = query(colRef, where("team", "==", teamLabelFromSelect));
+      const snap1 = await getDocs(q1);
+      if (!snap1.empty) {
+        docs = snap1.docs;
+      }
+    } catch (e) {
+      // ignore (rules / missing index / field doesn't exist)
+    }
+
+    // Fallback: fetch all then filter by doc id (works with your current ids)
+    if (docs.length === 0) {
+      const snapAll = await getDocs(colRef);
+      docs = snapAll.docs.filter(d => parseDocId(d.id).team === teamNorm);
+    }
+
+    // Build sums map: key => total score
+    // key examples:
+    // Thursday|TikTok
+    // Friday|Station-2-Game3
+    // Friday|Olympics-Game1
+    // Friday|Haflet el Summer
+    // Saturday|Kenz
+    const sums = new Map();
+
+    for (const d of docs) {
+      const data = d.data() || {};
+      const fromId = parseDocId(d.id);
+
+      const day  = (data.day  || fromId.day || "").trim();
+      const game = (data.game || fromId.game || "").trim();
+
+      const score = safeNum(data.score);
+
+      if (!day || !game) continue;
+
+      const key = `${day}|${game}`;
+      sums.set(key, (sums.get(key) || 0) + score);
+    }
+
+    let total = 0;
+    const addTotal = (val) => {
+      if (val == null) return "-";
+      total += val;
+      return String(val);
+    };
+
+    // ---------- THURSDAY ----------
+    // If your Thursday TikTok game label is exactly "TikTok"
+    // (or change it below to match your saved "game")
+    const thTik = sums.get("Thursday|TikTok") ?? sums.get("Thursday|Tiktok") ?? sums.get("Thursday|Tik Tok");
+    thursdayTikTokBody.innerHTML = `<tr><td>TikTok</td><td>${addTotal(thTik ?? 0)}</td></tr>`;
+
+    // ---------- FRIDAY: STATIONS (1–3) + games ----------
+    // Your doc id format suggests: Station-2-Game3
+    // We'll display every station/game we find.
+    const fridayStationRows = [];
+    for (const [key, val] of sums.entries()) {
+      if (!key.startsWith("Friday|")) continue;
+      const game = key.split("|")[1];
+      const m = game.match(/^Station-(\d+)-Game(\d+)$/i);
+      if (!m) continue;
+      fridayStationRows.push({
+        station: `Station ${m[1]}`,
+        game: `Game ${m[2]}`,
+        score: val
+      });
+    }
+    // sort station then game
+    fridayStationRows.sort((a,b) => {
+      const sa = Number(a.station.replace(/\D/g,"")) || 0;
+      const sb = Number(b.station.replace(/\D/g,"")) || 0;
+      if (sa !== sb) return sa - sb;
+      const ga = Number(a.game.replace(/\D/g,"")) || 0;
+      const gb = Number(b.game.replace(/\D/g,"")) || 0;
+      return ga - gb;
+    });
+
+    fridayStationBody.innerHTML = fridayStationRows.length
+      ? fridayStationRows.map(r =>
+          `<tr><td>${r.station}</td><td>${r.game}</td><td>${addTotal(r.score)}</td></tr>`
+        ).join("")
+      : `<tr><td colspan="3">-</td></tr>`;
+
+    // ---------- FRIDAY: OLYMPICS ----------
+    // Assume labels like: Olympics-Game1 OR Olympics-Game 1 OR Olympics Game 1
+    const fridayOlympicsRows = [];
+    for (const [key, val] of sums.entries()) {
+      if (!key.startsWith("Friday|")) continue;
+      const game = key.split("|")[1];
+
+      // Try to catch "Olympics" games
+      const m =
+        game.match(/^Olympics[-\s]?Game\s?(\d+)$/i) ||
+        game.match(/^Olympic[-\s]?Game\s?(\d+)$/i);
+      if (!m) continue;
+
+      fridayOlympicsRows.push({ game: `Game ${m[1]}`, score: val });
+    }
+    fridayOlympicsRows.sort((a,b) => (Number(a.game.replace(/\D/g,""))||0) - (Number(b.game.replace(/\D/g,""))||0));
+
+    fridayOlympicsBody.innerHTML = fridayOlympicsRows.length
+      ? fridayOlympicsRows.map(r => `<tr><td>${r.game}</td><td>${addTotal(r.score)}</td></tr>`).join("")
+      : `<tr><td>-</td><td>-</td></tr>`;
+
+    // ---------- FRIDAY: HAFLET EL SUMMER ----------
+    const fHaf =
+      sums.get("Friday|Haflet el Summer") ??
+      sums.get("Friday|Haflet El Summer") ??
+      sums.get("Friday|Haflet_el_Summer");
+    fridayHafletBody.innerHTML = `<tr><td>${addTotal(fHaf ?? 0)}</td></tr>`;
+
+    // ---------- FRIDAY: MAHFOZAT ----------
+    const fMah =
+      sums.get("Friday|Mahfozat") ??
+      sums.get("Friday|Mahfoozat");
+    fridayMahfozatBody.innerHTML = `<tr><td>${addTotal(fMah ?? 0)}</td></tr>`;
+
+    // ---------- SATURDAY: KENZ ----------
+    const sKenz = sums.get("Saturday|Kenz");
+    satKenzBody.innerHTML = `<tr><td>Kenz</td><td>${addTotal(sKenz ?? 0)}</td></tr>`;
+
+    // ---------- SATURDAY: MAHFOZAT ----------
+    const sMah =
+      sums.get("Saturday|Mahfozat") ??
+      sums.get("Saturday|Mahfoozat");
+    satMahfoozatBody.innerHTML = `<tr><td>Mahfozat</td><td>${addTotal(sMah ?? 0)}</td></tr>`;
+
+    // ---------- TOTAL ----------
+    const totalEl = document.createElement("h2");
+    totalEl.id = "totalScoreEl";
+    totalEl.textContent = `Total Score: ${total}`;
+    document.querySelector(".card").appendChild(totalEl);
+  }
+
+  teamSel.addEventListener("change", async () => {
+    const team = teamSel.value;
+    if (!team) {
+      tableWrap.style.display = "none";
+      clearAll();
+      return;
+    }
+    try {
+      await loadTeam(team);
+    } catch (err) {
+      console.error(err);
+      alert("Could not load scores from Firestore. Check rules/connection.");
+      tableWrap.style.display = "none";
+    }
+  });
+</script>
+
+
+</body>
+</html>
